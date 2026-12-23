@@ -27,7 +27,7 @@ jobs:
       - name: Setup Ruby # See https://www.ruby-lang.org/en/downloads/branches/
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: .ruby-version # Kept in sync with https://pages.github.com/versions.json
+          ruby-version: .ruby-version # Pages series from https://pages.github.com/versions.json; setup-ruby installs the latest patch of that series on the runner
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
       - name: Build site
         run: bundle exec jekyll build

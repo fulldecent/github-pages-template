@@ -23,7 +23,7 @@
     "",
     "Ruby:",
     "- yarn build:jekyll and yarn dev use `rv run bundle exec`.",
-    "- Homebrew's ruby/bundle on PATH is not the GitHub Pages ruby in .ruby-version.",
+    "- Homebrew's ruby/bundle on PATH is not the Ruby series in .ruby-version.",
     "- Using `bundle` directly loads Homebrew Bundler and fails with a missing exe/bundle LoadError.",
     "",
     "Known issues:",
