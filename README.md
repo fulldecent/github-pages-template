@@ -169,7 +169,7 @@ A change that needs a server at request time is outside this site. The page is f
 ## References
 
 1. We use title case only for proper nouns, including the name of our project.
-1. This project is built based on [best practices documented in github-pages-template](https://github.com/fulldecent/github-pages-template), release 1.8.0.
+1. This project is built based on [best practices documented in github-pages-template](https://github.com/fulldecent/github-pages-template), release 1.9.1.
 1. This project is built based on [best practices documented in project-template](https://github.com/fulldecent/project-template), release v1.4.1.
 1. This project is released under the [MIT license](./LICENSE.md).
 1. [EditorConfig](.editorconfig) and the top of [.gitignore](.gitignore) are taken from project-template release v1.4.1. The rules that follow are `/build`, `/cache`, and `/.yarn`, then [GitHubPages.gitignore](https://github.com/github/gitignore/blob/main/GitHubPages.gitignore) and [Node.gitignore](https://github.com/github/gitignore/blob/main/Node.gitignore). The Node paste repeats the `.env` lines.
