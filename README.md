@@ -56,7 +56,7 @@ Use VS Code and the [Dev Containers extension](https://marketplace.visualstudio.
 
 Or install the toolchain on the host:
 
-1. Install Ruby and the gems that match GitHub Pages. [rv](https://github.com/spinel-coop/rv) reads [.ruby-version](.ruby-version).
+1. Install Ruby and the gems for the GitHub Pages series. [rv](https://github.com/spinel-coop/rv) reads [.ruby-version](.ruby-version). That file holds the series, such as `3.3`. `rv` installs the latest patch of that series.
 
    ```sh
    brew install rv
@@ -147,10 +147,10 @@ The project administrator completes these maintenance tasks each month. If they 
 
    [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) repeats the Node major and the Yarn version, because the dev container feature has no way to read `.node-version` or `packageManager`. Update those pins in the same change.
 
-1. Update the Ruby pin to the version GitHub Pages is running. `Gemfile.lock` is gitignored, so this change is [.ruby-version](.ruby-version) and the Ruby minor in the dev container image.
+1. Update the Ruby pin to the series GitHub Pages is running. Newer GitHub-hosted runner images publish only the latest patch of each series, so [.ruby-version](.ruby-version) holds the series and [ruby/setup-ruby](https://github.com/ruby/setup-ruby#supported-platforms) installs the latest patch of that series on the runner. `Gemfile.lock` is gitignored, so this change is [.ruby-version](.ruby-version) and the Ruby minor in the dev container image.
 
    ```sh
-   curl -s https://pages.github.com/versions.json | jq -r .ruby > .ruby-version
+   curl -s https://pages.github.com/versions.json | jq -r .ruby | cut -d. -f1,2 > .ruby-version
    rv ruby install
    rv run bundle install
    ```
@@ -175,7 +175,7 @@ A change that needs a server at request time is outside this site. The page is f
 1. [EditorConfig](.editorconfig) and the top of [.gitignore](.gitignore) are taken from project-template release v1.4.1. The rules that follow are `/build`, `/cache`, and `/.yarn`, then [GitHubPages.gitignore](https://github.com/github/gitignore/blob/main/GitHubPages.gitignore) and [Node.gitignore](https://github.com/github/gitignore/blob/main/Node.gitignore). The Node paste repeats the `.env` lines.
 1. Prettier runs through Yarn. [.prettierrc.js](.prettierrc.js) loads `@shopify/prettier-plugin-liquid` with `require.resolve`, which Yarn PnP resolves. Markdown uses [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) and [.markdownlint-cli2.yaml](.markdownlint-cli2.yaml), which extends `markdownlint/style/prettier` and limits `no-duplicate-heading` to siblings.
 1. `.yarnrc.yml` sets `npmMinimalAgeGate` to 0 and `approvedGitRepositories` to `"**"`. [Yarn: Security](https://yarnpkg.com/features/security)
-1. We use the github-pages gem. GitHub Pages [builds with the versions on pages.github.com](https://pages.github.com/versions/) and ignores `Gemfile.lock`, which is why that file is gitignored. [pages-gem issue 768](https://github.com/github/pages-gem/issues/768)
+1. We use the github-pages gem. GitHub Pages [builds with the versions on pages.github.com](https://pages.github.com/versions/) and ignores `Gemfile.lock`, which is why that file is gitignored. [pages-gem issue 768](https://github.com/github/pages-gem/issues/768) [.ruby-version](.ruby-version) records the Pages Ruby series. Newer GitHub Actions runner images publish only the latest patch of each series, so CI and `rv` install that latest patch. [setup-ruby supported platforms](https://github.com/ruby/setup-ruby#supported-platforms)
 1. For Mac, [OrbStack](https://orbstack.dev/) runs the dev container. [Colima](https://github.com/abiosoft/colima?tab=readme-ov-file#installation) is an open-source Docker host and is about 5x slower for this workload.
 
 > [!NOTE]
