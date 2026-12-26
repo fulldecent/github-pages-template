@@ -127,6 +127,8 @@ Prettier's cache lives in `cache/` and is written only by `--write`. A lint-only
 
 A push to the default branch publishes the site. The deploy job in [build-test-deploy.yml](.github/workflows/build-test-deploy.yml) uploads the `build/` artifact to GitHub Pages.
 
+For pull request previews, use the access-cloudflare skill in [agent-skills](https://github.com/fulldecent/agent-skills/blob/main/access-cloudflare/SKILL.md). Claim the `pages.dev` project name locally with the Wrangler CLI, then let GitHub Actions upload the build with `npx wrangler pages deploy`. Do not create the Pages project from GitHub Actions, and do not add a repository script that refreshes a Cloudflare login.
+
 A git tag names a revision of this project. Cite that tag when you describe which revision you started from.
 
 > [!NOTE]
